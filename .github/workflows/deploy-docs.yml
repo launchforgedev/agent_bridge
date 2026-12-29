@@ -2,7 +2,9 @@ name: Deploy documentation to GitHub Pages
 
 on:
   push:
-    branches: [docs/readme-overhaul]
+    branches:
+      - main
+      - docs/readme-overhaul
     paths:
       - "docs-site/**"
       - ".github/workflows/deploy-docs.yml"
@@ -23,9 +25,11 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Configure Pages
+      - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
-      - name: Upload site artifact
+        with:
+          enablement: true
+      - name: Upload documentation site
         uses: actions/upload-pages-artifact@v3
         with:
           path: docs-site
